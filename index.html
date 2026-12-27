@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Perch</title>
-<meta name="description" content="Perch, Mac'inin menü çubuğunda yaşar ve ekranın kenarlarını yedi araca çevirir. İmleci kenara götür; agent'ların, notların, takvimin, panon, rafın ve müziğin oradadır.">
+<title>Edgelark</title>
+<meta name="description" content="Edgelark lives in your Mac's menu bar and turns the edges of your screen into seven tools. Push the pointer to an edge: your agents, notes, calendar, clipboard, shelf and music are there.">
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="Perch">
-<meta property="og:description" content="Ekranının kenarına tüneyen çalışma alanı. macOS için.">
+<meta property="og:title" content="Edgelark">
+<meta property="og:description" content="A workspace that perches on the edge of your screen. For macOS.">
 <meta property="og:image" content="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,7 +187,7 @@ kbd { font: 500 .8em/1 var(--mono); padding: 4px 7px; border-radius: 6px; backgr
 .fake-cursor { position: absolute; left: 0; top: 0; z-index: 30; width: 26px; height: 26px; pointer-events: none; opacity: 0; transition: transform 1.05s cubic-bezier(.5,.05,.2,1), opacity .35s; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
 .fake-cursor.on { opacity: 1; }
 
-/* ---------- Perch paneli ---------- */
+/* ---------- Edgelark paneli ---------- */
 .pp { width: var(--w, 320px); max-width: 100%; color: var(--p-fg); font: 13px/1.35 var(--text); border-radius: 18px; overflow: hidden; text-align: left; background: var(--p-bg); backdrop-filter: blur(30px) saturate(1.7); -webkit-backdrop-filter: blur(30px) saturate(1.7); box-shadow: var(--p-shadow); }
 .stage .pp { position: absolute; z-index: 10; opacity: 0; pointer-events: none; transition: transform .52s var(--spring), opacity .2s ease; }
 .stage .pp[data-edge="top"] { transform-origin: top center; transform: translateY(-20px) scale(.95); }
@@ -458,40 +458,41 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+.navr{display:inline-flex;align-items:center;gap:14px}.lang{font-size:13px;color:inherit;opacity:.7;text-decoration:none}.lang:hover{opacity:1}
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#"><img src="icon.png" alt="" width="26" height="26">Perch</a>
-    <nav aria-label="Bölümler">
-      <a href="#nasil">Nasıl çalışır</a>
-      <a href="#baglam">Bağlam</a>
-      <a href="#moduller">Modüller</a>
-      <a href="#klavye">Klavye</a>
-      <a href="#sss">SSS</a>
+    <a class="logo" href="#"><img src="icon.png" alt="" width="26" height="26">Edgelark</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#context">Context</a>
+      <a href="#modules">Modules</a>
+      <a href="#keyboard">Keyboard</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn sm" href="#indir">İndir <small>Yakında</small></a>
+    <span class="navr"><a class="lang" href="tr/" lang="tr" hreflang="tr">Türkçe</a><a class="btn sm" href="https://github.com/hamzacakmakk/edgelark">GitHub</a></span>
   </div>
 </header>
 
 <main>
   <!-- ============ KAHRAMAN ============ -->
   <section class="hero wrap">
-    <div class="chip"><b>Yakında</b>Mac için menü çubuğu uygulaması</div>
-    <h1>Ekranının kenarı, <span>en hızlı çalışma alanın.</span></h1>
-    <p class="lede">Perch menü çubuğunda yaşar ve ekranının kenarlarını yedi araca çevirir: agent'ların, notların, takvimin, panon, rafın, müziğin ve çalışma oturumun. İmleci kenara götürünce panel açılır, uzaklaşınca kapanır. Hangi projede çalıştığını bilir, içeriği ona göre değiştirir.</p>
+    <div class="chip"><b>Open source</b>A menu bar app for Mac</div>
+    <h1>The edge of your screen, <span>your fastest workspace.</span></h1>
+    <p class="lede">Edgelark lives in the menu bar and turns the edges of your screen into seven tools: your agents, notes, calendar, clipboard, shelf, music and work session. Push the pointer to an edge and a panel opens; move away and it closes. It knows which project you're in and changes with it.</p>
     <div class="cta">
-      <a class="btn" href="#indir">Mac için indir <small>Yakında</small></a>
-      <a class="btn ghost" href="#nasil">Nasıl çalışır?</a>
+      <a class="btn" href="https://github.com/hamzacakmakk/edgelark">View on GitHub</a>
+      <a class="btn ghost" href="#how">How it works</a>
     </div>
     <p class="req" lang="en">macOS 15+ · Apple Silicon</p>
 
     <div class="mac" id="demo">
       <div class="frame">
         <div class="screen-wrap" id="screenWrap">
-          <div class="stage hinting" id="stage" role="img" aria-label="Etkileşimli demo: ekran kenarına gelince Perch panelleri açılır">
+          <div class="stage hinting" id="stage" role="img" aria-label="Interactive demo: Edgelark panels open when the pointer reaches a screen edge">
             <div class="wallpaper"></div>
             <div class="menubar">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.3z"/></svg>
@@ -500,15 +501,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 11.5c1.7-1.6 4-2.5 6.5-2.5s4.8.9 6.5 2.5M2.5 8.3C5 6 8.3 4.6 12 4.6S19 6 21.5 8.3M8.6 14.7c.9-.8 2.1-1.3 3.4-1.3s2.5.5 3.4 1.3M12 18.4h.01"/></svg>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="17" height="10" rx="2.5"/><rect x="4" y="9" width="11" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M21 10.5v3" stroke-linecap="round"/></svg>
                 <svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="5" width="18" height="10" rx="3"/><path d="M13 5.2c.6-2 2.3-3.2 4.2-3.2 1.6 0 2.8.8 3.5 2l3.3 1-3 1.4c-.3 2.7-2.3 4.6-5 4.6" fill="currentColor"/></svg>
-                <span id="clock">Çar 1 Eki 19:42</span>
+                <span id="clock">Wed Oct 1 19:42</span>
               </div>
             </div>
             <div class="notch"></div>
             <div class="window">
-              <div class="win-bar"><i></i><i></i><i></i><span>perch — ZoneManager.swift</span></div>
+              <div class="win-bar"><i></i><i></i><i></i><span>edgelark — ZoneManager.swift</span></div>
               <div class="win-body">
                 <div class="win-side">
-                  <div class="grp">perch</div>
+                  <div class="grp">edgelark</div>
                   <div>▾ Sources</div><div>&nbsp;&nbsp;▾ Shell</div>
                   <div>&nbsp;&nbsp;&nbsp;&nbsp;PanelPresenter.swift</div>
                   <div>&nbsp;&nbsp;&nbsp;&nbsp;PanelWindow.swift</div>
@@ -516,10 +517,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
                   <div class="sel">&nbsp;&nbsp;&nbsp;&nbsp;ZoneManager.swift</div>
                   <div>&nbsp;&nbsp;▸ Modules</div><div>&nbsp;&nbsp;▸ Providers</div>
                   <div>▸ Tests</div>
-                  <div class="grp">Kaynak denetimi</div>
-                  <div>main · 2 değişiklik</div>
+                  <div class="grp">Source control</div>
+                  <div>main · 2 changes</div>
                 </div>
-<div class="code"><span class="ln">426</span><span class="c">/// Fare hareketinin sıcak yolu. Ağır iş yok.</span>
+<div class="code"><span class="ln">426</span><span class="c">/// Hot path for mouse movement. No heavy work.</span>
 <span class="ln">427</span><span class="k">private func</span> <span class="f">handleMove</span>(at point: <span class="ty">CGPoint</span>) {
 <span class="ln">428</span>    <span class="k">let</span> now = <span class="f">clock</span>()
 <span class="ln">429</span>    <span class="f">updateProximityPolling</span>(for: point)
@@ -529,11 +530,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <span class="ln">433</span>        zone = hit.zone
 <span class="ln">434</span>        lastScreen = hit.screen
 <span class="ln">435</span>    } <span class="k">else</span> {
-<span class="ln">436</span>        <span class="c">// Açık bir panelin üstündeyken zone'dan çıkmış sayılmayız.</span>
+<span class="ln">436</span>        <span class="c">// Hovering an open panel doesn't count as leaving the zone.</span>
 <span class="ln">437</span>        zone = presenter.<span class="f">zone</span>(containing: point)
 <span class="ln">438</span>    }
 <span class="ln">439</span>
-<span class="ln">440</span>    <span class="c">// Erken çıkış: imleç hiçbir zone'a değmiyor.</span>
+<span class="ln">440</span>    <span class="c">// Early exit: the pointer isn't touching any zone.</span>
 <span class="ln">441</span>    <span class="k">if</span> zone == <span class="k">nil</span>, state.isQuiescent {
 <span class="ln">442</span>        state.<span class="f">observePointer</span>(at: point, time: now)
 <span class="ln">443</span>        <span class="k">return</span>
@@ -561,106 +562,106 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </div>
         </div>
       </div>
-      <p class="hint"><span class="dot"></span><span id="hintText">Dene: imleci yukarıdaki ekranın bir kenarına götür. Kenara tıklarsan panel sabitlenir.</span></p>
+      <p class="hint"><span class="dot"></span><span id="hintText">Try it: push the pointer to an edge of the screen above. Click the edge to pin the panel.</span></p>
     </div>
 
     <div class="facts">
-      <span><b>8</b> kenar yuvası</span>
-      <span><b>7</b> modül</span>
-      <span><b>120 ms</b> açılış</span>
-      <span><b>~35 MB</b> bellek</span>
-      <span><b>%0</b> boşta işlemci</span>
+      <span><b>8</b> edge slots</span>
+      <span><b>7</b> modules</span>
+      <span><b>120 ms</b> to open</span>
+      <span><b>~35 MB</b> memory</span>
+      <span><b>0%</b> idle CPU</span>
     </div>
   </section>
 
   <!-- ============ NASIL ÇALIŞIR ============ -->
-  <section id="nasil" class="wrap">
+  <section id="how" class="wrap">
     <div class="center">
-      <span class="eyebrow">Nasıl çalışır</span>
-      <h2>Üç hareket. <span class="dim">Öğrenecek bir şey yok.</span></h2>
-      <p class="lede">Sıcak köşe gibi çalışır. Farkı, köşede bir eylem yerine bir panelin beklemesi. Kartların üzerine gel, hareketi izle.</p>
+      <span class="eyebrow">How it works</span>
+      <h2>Three moves. <span class="dim">Nothing to learn.</span></h2>
+      <p class="lede">It works like a hot corner, except a panel waits there instead of an action. Hover the cards to watch the move.</p>
     </div>
     <div class="steps">
       <article class="step">
         <div class="scene s1"><div class="mb"></div><div class="nt"></div><div class="glow"></div>
           <svg class="cur" viewBox="0 0 26 26"><path d="M5 2.5v18.2l4.6-4.4 3 6.8 3.2-1.4-3-6.7h6.4z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <div class="txt"><div class="n">1 · Kenara it</div><h3>İmleci ekranın kenarına götür</h3><p>Üstte ve altta üçer, yanlarda birer yuva var. Kenardan hızla geçip gitmek bir şey açmaz; Perch yalnız kenarda yavaşladığını fark eder.</p></div>
+        <div class="txt"><div class="n">1 · Push</div><h3>Take the pointer to an edge</h3><p>Three slots on top, three at the bottom, one on each side. Rushing past an edge opens nothing; Edgelark only notices when you slow down there.</p></div>
       </article>
       <article class="step">
         <div class="scene s2"><div class="mb"></div><div class="nt"></div><div class="glow"></div>
           <div class="pk"><b></b><em></em></div>
           <div class="mini"><i></i><i class="o"></i><i></i><i class="b"></i><i></i></div>
           <svg class="cur" viewBox="0 0 26 26"><path d="M5 2.5v18.2l4.6-4.4 3 6.8 3.2-1.4-3-6.7h6.4z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <div class="txt"><div class="n">2 · Bekle</div><h3>Önce şerit, sonra panel</h3><p>120 ms sonra ince bir şerit çıkar ve özeti gösterir: "2 yanıt bekliyor", "15 dk · Standup". Biraz daha durursan panelin tamamı açılır.</p></div>
+        <div class="txt"><div class="n">2 · Pause</div><h3>First a strip, then the panel</h3><p>After 120 ms a thin strip shows the summary: "2 waiting for you", "15 min · Standup". Stay a little longer and the whole panel opens.</p></div>
       </article>
       <article class="step">
         <div class="scene s3"><div class="mb"></div><div class="nt"></div>
           <div class="mini"><i></i><i class="o"></i><i></i><i class="b"></i><i></i></div>
           <svg class="pinb" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 2.5l6 6-2.2.8-3.6 3.6.4 4.4-1.6 1.6-3.8-3.8L5.3 20.5l-1.8.2.2-1.8 5.4-5.4-3.8-3.8L7 8.1l4.4.4L15 4.9z"/></svg>
           <div class="ripple"></div>
-          <div class="lab"><span>Sabitlendi, açık kalır</span><span>Çözüldü, kendiliğinden kapanır</span></div>
+          <div class="lab"><span>Pinned, stays open</span><span>Unpinned, closes by itself</span></div>
           <svg class="cur" viewBox="0 0 26 26"><path d="M5 2.5v18.2l4.6-4.4 3 6.8 3.2-1.4-3-6.7h6.4z" fill="#000" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
-        <div class="txt"><div class="n">3 · Bırak ya da sabitle</div><h3>Uzaklaş, yerine çekilsin</h3><p>İmleç panelden çıkınca 400 ms içinde kapanır. Kenar şeridine tıklarsan sabitlenir ve işin bitene kadar açık kalır.</p></div>
+        <div class="txt"><div class="n">3 · Leave or pin</div><h3>Move away and it tucks back</h3><p>It closes within 400 ms after the pointer leaves. Click the edge strip to pin it open until you are done.</p></div>
       </article>
     </div>
   </section>
 
   <!-- ============ BAĞLAM ============ -->
-  <section id="baglam" class="wrap">
+  <section id="context" class="wrap">
     <div class="ctx">
       <div>
-        <span class="eyebrow">Bağlam</span>
-        <h2>Hangi projede olduğunu bilir.</h2>
-        <p class="lede">Perch öndeki pencerenin başlığını ve git deposunu okur. Başka bir projeye geçtiğinde paneller de seninle birlikte geçer.</p>
-        <div class="seg" id="projSeg" role="tablist" aria-label="Proje">
-          <button class="on" data-p="0" role="tab" aria-selected="true">perch</button>
+        <span class="eyebrow">Context</span>
+        <h2>It knows which project you are in.</h2>
+        <p class="lede">Edgelark reads the front window's title and its git repository. Switch projects and the panels switch with you.</p>
+        <div class="seg" id="projSeg" role="tablist" aria-label="Project">
+          <button class="on" data-p="0" role="tab" aria-selected="true">edgelark</button>
           <button data-p="1" role="tab" aria-selected="false">matchcut</button>
           <button data-p="2" role="tab" aria-selected="false">dmv-practice-test</button>
         </div>
         <ul class="ctx-list">
-          <li>Notlar, Raf ve Pano o projenin içeriğini gösterir.</li>
-          <li>Oturum süresi ve commit'ler projeye yazılır.</li>
-          <li>Takvim, Agent'lar ve "Genel" öğeler her projede ortaktır.</li>
+          <li>Notes, Shelf and Clipboard show that project's content.</li>
+          <li>Session time and commits are logged to the project.</li>
+          <li>Calendar, Agents and "General" items are shared by every project.</li>
         </ul>
       </div>
       <div class="ctx-visual" id="ctxVisual">
-        <div class="ctx-bar"><i></i><i></i><i></i><span class="ttl swap" id="ctxTitle">perch — ZoneManager.swift</span><span class="br swap" id="ctxBranch">main</span></div>
+        <div class="ctx-bar"><i></i><i></i><i></i><span class="ttl swap" id="ctxTitle">edgelark — ZoneManager.swift</span><span class="br swap" id="ctxBranch">main</span></div>
         <div class="ctx-panels" id="ctxPanels"></div>
       </div>
     </div>
   </section>
 
   <!-- ============ MODÜLLER ============ -->
-  <section id="moduller" class="wrap">
+  <section id="modules" class="wrap">
     <div class="center">
-      <span class="eyebrow">Modüller</span>
-      <h2>Yedi modül. <span class="dim">Her biri bir kenarda.</span></h2>
-      <p class="lede">Hepsi aynı dili konuşur ve bir bakışta okunur. Kartın üzerine gel, panel canlansın.</p>
+      <span class="eyebrow">Modules</span>
+      <h2>Seven modules. <span class="dim">Each on its own edge.</span></h2>
+      <p class="lede">They share one visual language and read at a glance. Hover a card to bring its panel to life.</p>
     </div>
     <div class="mods" id="mods"></div>
-    <p class="mods-note">Hangi modülün nerede duracağını Ayarlar › Kenarlar'da sürükleyerek değiştirirsin. Dock'un olduğu kenarın ortası Dock'a bırakılır.</p>
+    <p class="mods-note">Drag modules around in Settings › Edges to decide what goes where. The middle of the Dock's edge is left to the Dock.</p>
   </section>
 
   <!-- ============ KLAVYE ============ -->
-  <section id="klavye" class="wrap">
+  <section id="keyboard" class="wrap">
     <div class="kbd-grid">
       <div class="palette" id="palette" aria-hidden="true">
-        <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span id="palQ"></span><span class="caret"></span><span class="ph" id="palPh">Modül veya komut ara</span></div>
+        <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span id="palQ"></span><span class="caret"></span><span class="ph" id="palPh">Search modules and commands</span></div>
         <ul id="palList"></ul>
       </div>
       <div>
-        <span class="eyebrow">Klavye</span>
-        <h2>Fareye uzanmadan da.</h2>
-        <p class="lede"><kbd>⌥ Boşluk</kbd> komut paletini açar. Yazmaya başla, Enter'a bas. Her modülün kendi kısayolu var; aynı tuşa ikinci kez basmak paneli kapatır.</p>
+        <span class="eyebrow">Keyboard</span>
+        <h2>No mouse needed.</h2>
+        <p class="lede"><kbd>⌥ Space</kbd> opens the command palette. Type, press Enter. Every module has its own shortcut; press it again to close the panel.</p>
         <div class="keys">
-          <div>Agent'lar<kbd>⌃⌥A</kbd></div>
-          <div>Notlar<kbd>⌃⌥N</kbd></div>
-          <div>Takvim<kbd>⌃⌥C</kbd></div>
-          <div>Çalan<kbd>⌃⌥M</kbd></div>
-          <div>Oturum<kbd>⌃⌥O</kbd></div>
-          <div>Raf<kbd>⌃⌥S</kbd></div>
-          <div>Pano<kbd>⌃⌥V</kbd></div>
-          <div>Paneli kapat<kbd>Esc</kbd></div>
+          <div>Agents<kbd>⌃⌥A</kbd></div>
+          <div>Notes<kbd>⌃⌥N</kbd></div>
+          <div>Calendar<kbd>⌃⌥C</kbd></div>
+          <div>Now Playing<kbd>⌃⌥M</kbd></div>
+          <div>Session<kbd>⌃⌥O</kbd></div>
+          <div>Shelf<kbd>⌃⌥S</kbd></div>
+          <div>Clipboard<kbd>⌃⌥V</kbd></div>
+          <div>Close panel<kbd>Esc</kbd></div>
         </div>
       </div>
     </div>
@@ -669,44 +670,44 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <!-- ============ HAFİF ============ -->
   <section class="wrap">
     <div class="center">
-      <span class="eyebrow">Hafif</span>
-      <h2>Orada olduğunu <span class="dim">unutursun.</span></h2>
-      <p class="lede">Swift, AppKit ve SwiftUI ile yazılmış yerel bir uygulama. Electron yok, tarayıcı yok. Rakamlar ölçüldü.</p>
+      <span class="eyebrow">Light</span>
+      <h2>You forget <span class="dim">it's there.</span></h2>
+      <p class="lede">A native app written in Swift, AppKit and SwiftUI. No Electron, no browser. The numbers are measured.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>~35<small>MB</small></b><h4>Bellek</h4><p>Paneller açılıp kapandıktan sonra ölçüldü. Görseller diske eşlenir, kapaklar küçük çözülür.</p></div>
-      <div class="stat"><b>%0<small>CPU</small></b><h4>Boştayken</h4><p>Gizli panel çizilmez. İmleç kenardan uzaktayken Perch yalnızca bekler.</p></div>
-      <div class="stat"><b>120<small>ms</small></b><h4>Açılış</h4><p>Kenarda yavaşladıktan 120 ms sonra şerit, 250 ms daha durursan panel.</p></div>
-      <div class="stat"><b>0<small>parola</small></b><h4>Pano gizliliği</h4><p>Parola yöneticilerinden kopyalananlar kaydedilmez. Geçmiş yalnız senin Mac'inde durur.</p></div>
+      <div class="stat"><b>~35<small>MB</small></b><h4>Memory</h4><p>Measured after opening and closing the panels. Images are memory-mapped, artwork is decoded small.</p></div>
+      <div class="stat"><b>0%<small>CPU</small></b><h4>When idle</h4><p>Hidden panels aren't drawn. While the pointer is away from the edges, Edgelark just waits.</p></div>
+      <div class="stat"><b>120<small>ms</small></b><h4>To open</h4><p>The strip shows 120 ms after you slow down at an edge; 250 ms more and the panel opens.</p></div>
+      <div class="stat"><b>0<small>passwords</small></b><h4>Clipboard privacy</h4><p>Copies marked confidential by password managers aren't recorded. History stays on your Mac.</p></div>
     </div>
   </section>
 
   <!-- ============ SSS ============ -->
-  <section id="sss" class="wrap">
-    <div class="center"><span class="eyebrow">SSS</span><h2>Sorular</h2></div>
+  <section id="faq" class="wrap">
+    <div class="center"><span class="eyebrow">FAQ</span><h2>Questions</h2></div>
     <div class="faq">
-      <details><summary>Neden Erişilebilirlik izni istiyor?</summary><p>Kenarları algılamak için imlecin ekrandaki konumunu izlemesi gerekiyor ve macOS bunu Erişilebilirlik iznine bağlıyor. Perch tuş vuruşlarını kaydetmez. İzin, ilk açılıştaki karşılama ekranında nedeni açıklanarak istenir.</p></details>
-      <details><summary>Odağımı çalar mı?</summary><p>Hayır. Paneller uygulamayı öne getirmez; editöründeki imleç yerinde kalır. Klavye yalnız paneldeki bir metin alanına yazarken o panele geçer.</p></details>
-      <details><summary>Tam ekran uygulamalarda ve birden çok ekranda çalışır mı?</summary><p>Evet. Paneller her Space'te ve tam ekran uygulamaların üstünde açılır. Birden çok ekranda kenarlar imleci takip eder; panel imlecin olduğu ekranda çıkar.</p></details>
-      <details><summary>Kapağı kapatıp açınca kenarlar çalışmaya devam eder mi?</summary><p>Evet. Perch uyanışı fark eder ve kenar izlemeyi baştan kurar. Ekran geç gelirse ya da sistem bir bildirimi kaçırırsa kendini onarır. Uygulamayı yeniden başlatman gerekmez.</p></details>
-      <details><summary>Hangi agent'ları görüyor?</summary><p>Claude Code ve Codex. Koşan oturumları, yanıt bekleyenleri ve kota kullanımını gösterir. Kota resmî kaynaktan okunur; okunamadığında "tahmini" diye işaretlenir.</p></details>
-      <details><summary>Notlarım nerede duruyor?</summary><p>Seçtiğin klasörde, düz Markdown dosyaları olarak. Pano geçmişi ve Raf da Mac'inde durur.</p></details>
+      <details><summary>Why does it need Accessibility access?</summary><p>To notice the edges it has to follow the pointer on screen, and macOS ties that to Accessibility access. Edgelark doesn't record keystrokes. The welcome screen asks for it on first launch and explains why.</p></details>
+      <details><summary>Does it steal focus?</summary><p>No. Panels don't bring an app forward, and the cursor in your editor stays put. The keyboard moves to a panel only while you type in one of its text fields.</p></details>
+      <details><summary>Does it work with full-screen apps and multiple displays?</summary><p>Yes. Panels open in every Space and above full-screen apps. With several displays the edges follow the pointer, and the panel opens on the display it's on.</p></details>
+      <details><summary>Do the edges keep working after I close and open the lid?</summary><p>Yes. Edgelark notices the wake and rebuilds edge tracking. If a display comes back late or the system drops a notification, it repairs itself. No restart needed.</p></details>
+      <details><summary>Which agents does it see?</summary><p>Claude Code and Codex. It shows running sessions, the ones waiting for you, and quota usage. Quota is read from the official source and marked "estimated" when it can't be.</p></details>
+      <details><summary>Where are my notes?</summary><p>In a folder you choose, as plain Markdown files. Clipboard history and the shelf stay on your Mac too.</p></details>
     </div>
   </section>
 
   <!-- ============ SON ============ -->
-  <section id="indir" class="wrap">
+  <section id="get" class="wrap">
     <div class="final">
-      <img src="icon.png" alt="Perch simgesi" width="88" height="88">
-      <h2>Kenarlarını geri al.</h2>
-      <p class="lede" style="margin-inline:auto">Perch yakında geliyor. Agent'lar ve Notlar ücretsiz.</p>
-      <div class="cta"><a class="btn" href="#indir" aria-disabled="true">Mac için indir <small>Yakında</small></a></div>
+      <img src="icon.png" alt="Edgelark icon" width="88" height="88">
+      <h2>Take your edges back.</h2>
+      <p class="lede" style="margin-inline:auto">Edgelark is free and open source (MIT). Read the code, build it yourself, send a patch.</p>
+      <div class="cta"><a class="btn" href="https://github.com/hamzacakmakk/edgelark">View on GitHub</a></div>
       <p class="req" lang="en">macOS 15+ · Apple Silicon</p>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Hamza Çakmak</span><span>Perch, ekranının kenarına tüneyen kuş.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Hamza Çakmak</span><span>Edgelark, the bird on the edge of your screen.</span></div></footer>
 
 <script>
 (() => {
@@ -756,91 +757,91 @@ const spinner = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" str
 /* ---------- Projeye göre değişen içerik ---------- */
 const task = (done, t) => `<div class="task${done ? " done" : ""}"><span class="box"></span><span>${t}</span></div>`;
 const NOTES = [
-  { sub: "perch / notlar.md", body: `<h4>Bugün</h4>${task(1, "Uyanışta kenarları onar")}${task(1, "RAM: kapakları küçük çöz")}${task(0, "Landing: hover demosu")}<div class="task"><span class="box"></span><span><span class="type">Sparkle appcast'ini yayınla</span><span class="caret"></span></span></div><h4 style="margin-top:12px">Fikirler</h4><p>Raf'a bırakılan ekran görüntüsünde OCR metnini hemen öner.</p>` },
-  { sub: "matchcut / notlar.md", body: `<h4>Timeline</h4>${task(1, "Kesme noktalarını kare hassasına çek")}${task(0, "Dalga formu önbelleği")}${task(0, "Dışa aktarımda ses kayması")}<h4 style="margin-top:12px">Geri bildirim</h4><p>J, K ve L ile gezinmek Premiere'deki gibi olsun.</p>` },
-  { sub: "dmv-practice-test / notlar.md", body: `<h4>Sürüm 1.4</h4>${task(1, "Soru bankası: 2026 el kitabı")}${task(1, "Yanlış cevapları tekrar sor")}${task(0, "App Store ekran görüntüleri")}<h4 style="margin-top:12px">Not</h4><p>Codex'teki oturum test kapsamı için yanıt bekliyor.</p>` }
+  { sub: "edgelark / notes.md", body: `<h4>Today</h4>${task(1, "Repair edges on wake")}${task(1, "RAM: decode artwork small")}${task(0, "Landing: hover demo")}<div class="task"><span class="box"></span><span><span class="type">Publish the Sparkle appcast</span><span class="caret"></span></span></div><h4 style="margin-top:12px">Ideas</h4><p>Offer OCR text right away for screenshots dropped on the Shelf.</p>` },
+  { sub: "matchcut / notes.md", body: `<h4>Timeline</h4>${task(1, "Snap cut points to the frame")}${task(0, "Waveform cache")}${task(0, "Audio drift on export")}<h4 style="margin-top:12px">Feedback</h4><p>Make J, K and L scrub like Premiere.</p>` },
+  { sub: "dmv-practice-test / notes.md", body: `<h4>Release 1.4</h4>${task(1, "Question bank: 2026 handbook")}${task(1, "Ask missed questions again")}${task(0, "App Store screenshots")}<h4 style="margin-top:12px">Note</h4><p>The Codex session is waiting for an answer on test coverage.</p>` }
 ];
-const genel = `<div class="pp-sec">Genel <span class="badge">1</span></div><div class="row"><span class="ic">${I.text}</span><div class="tx"><div class="t">Toplantı notu: peek şeridi 14 pt…</div><div class="s">62 karakter</div></div><span class="r">dün</span></div>`;
+const genel = `<div class="pp-sec">General <span class="badge">1</span></div><div class="row"><span class="ic">${I.text}</span><div class="tx"><div class="t">Meeting note: peek strip 14 pt…</div><div class="s">62 characters</div></div><span class="r">yesterday</span></div>`;
 const SHELF = [
-  { sub: "perch", foot: "4 öğe", body: `<div class="pp-sec">perch <span class="badge">3</span></div>
-    <div class="drop"><div class="row"><span class="thumb"></span><div class="tx"><div class="t">Ekran Resmi 19.42.png</div><div class="s">OCR · 12 satır metin</div></div><span class="chip-s">Metni Kopyala</span></div></div>
-    <div class="row"><span class="ic">${I.doc}</span><div class="tx"><div class="t">Q3 raporu.pdf</div><div class="s">2,4 MB</div></div><span class="r">1 sa</span></div>
-    <div class="row"><span class="ic">${I.link}</span><div class="tx"><div class="t">Human Interface Guidelines</div><div class="s">developer.apple.com</div></div><span class="r">dün</span></div>${genel}` },
-  { sub: "matchcut", foot: "3 öğe", body: `<div class="pp-sec">matchcut <span class="badge">2</span></div>
-    <div class="row"><span class="thumb warm"></span><div class="tx"><div class="t">storyboard-v3.png</div><div class="s">3840 × 2160</div></div><span class="r">10 dk</span></div>
-    <div class="row"><span class="ic">${I.link}</span><div class="tx"><div class="t">FFmpeg filtre belgeleri</div><div class="s">ffmpeg.org</div></div><span class="r">2 sa</span></div>${genel}` },
-  { sub: "dmv-practice-test", foot: "2 öğe", body: `<div class="pp-sec">dmv-practice-test <span class="badge">1</span></div>
-    <div class="row"><span class="ic">${I.doc}</span><div class="tx"><div class="t">el-kitabi-2026.pdf</div><div class="s">8,1 MB</div></div><span class="r">3 g</span></div>${genel}` }
+  { sub: "edgelark", foot: "4 items", body: `<div class="pp-sec">edgelark <span class="badge">3</span></div>
+    <div class="drop"><div class="row"><span class="thumb"></span><div class="tx"><div class="t">Screenshot 19.42.png</div><div class="s">OCR · 12 lines of text</div></div><span class="chip-s">Copy Text</span></div></div>
+    <div class="row"><span class="ic">${I.doc}</span><div class="tx"><div class="t">Q3 report.pdf</div><div class="s">2.4 MB</div></div><span class="r">1 h</span></div>
+    <div class="row"><span class="ic">${I.link}</span><div class="tx"><div class="t">Human Interface Guidelines</div><div class="s">developer.apple.com</div></div><span class="r">yesterday</span></div>${genel}` },
+  { sub: "matchcut", foot: "3 items", body: `<div class="pp-sec">matchcut <span class="badge">2</span></div>
+    <div class="row"><span class="thumb warm"></span><div class="tx"><div class="t">storyboard-v3.png</div><div class="s">3840 × 2160</div></div><span class="r">10 min</span></div>
+    <div class="row"><span class="ic">${I.link}</span><div class="tx"><div class="t">FFmpeg filter docs</div><div class="s">ffmpeg.org</div></div><span class="r">2 h</span></div>${genel}` },
+  { sub: "dmv-practice-test", foot: "2 items", body: `<div class="pp-sec">dmv-practice-test <span class="badge">1</span></div>
+    <div class="row"><span class="ic">${I.doc}</span><div class="tx"><div class="t">handbook-2026.pdf</div><div class="s">8.1 MB</div></div><span class="r">3 d</span></div>${genel}` }
 ];
 const crow = (ic, t, s, k) => `<div class="row"><span class="ic">${ic}</span><div class="tx"><div class="t mono" style="font-size:12px">${t}</div><div class="s">${s}</div></div><span class="kb">${k}</span></div>`;
 const CLIP = [
-  { sub: "perch · 128 öğe", body: `<div class="pp-sec">Sabitlenmiş</div>
-    <div class="row"><span class="swatch" style="background:#1a2256"></span><div class="tx"><div class="t mono" style="font-size:12px">#1A2256</div><div class="s">Renk · gece mavisi</div></div><span class="kb">${I.pinSm}</span></div>
-    <div class="pp-sec">Son</div>
-    <div class="drop">${crow(I.text, "git push origin main", "Terminal · şimdi", "⌘1")}</div>
-    ${crow(I.text, "ZoneManager.swift:430", "Xcode · 2 dk", "⌘2")}
-    ${crow(I.link, "developer.apple.com/design", "Safari · 8 dk", "⌘3")}
-    ${crow(I.image, "Ekran görüntüsü 1280×800", "Raf · 12 dk", "⌘4")}` },
-  { sub: "matchcut · 64 öğe", body: `<div class="pp-sec">Sabitlenmiş</div>
-    <div class="row"><span class="swatch" style="background:#c98f5a"></span><div class="tx"><div class="t mono" style="font-size:12px">#C98F5A</div><div class="s">Renk · vurgu</div></div><span class="kb">${I.pinSm}</span></div>
-    <div class="pp-sec">Son</div>
-    ${crow(I.text, "ffmpeg -ss 00:01:12 -i in.mov", "Terminal · 1 dk", "⌘1")}
-    ${crow(I.text, "useTimelineZoom()", "Cursor · 5 dk", "⌘2")}
-    ${crow(I.link, "ffmpeg.org/ffmpeg-filters", "Safari · 20 dk", "⌘3")}` },
-  { sub: "dmv-practice-test · 41 öğe", body: `<div class="pp-sec">Son</div>
-    ${crow(I.text, "npm run test -- --watch", "Terminal · 3 dk", "⌘1")}
-    ${crow(I.text, "Which sign means yield?", "Xcode · 9 dk", "⌘2")}
-    ${crow(I.image, "Simülatör · iPhone 17 Pro", "Raf · 15 dk", "⌘3")}
-    ${crow(I.link, "dmv.ca.gov/handbook", "Safari · 1 sa", "⌘4")}` }
+  { sub: "edgelark · 128 items", body: `<div class="pp-sec">Pinned</div>
+    <div class="row"><span class="swatch" style="background:#1a2256"></span><div class="tx"><div class="t mono" style="font-size:12px">#1A2256</div><div class="s">Color · midnight blue</div></div><span class="kb">${I.pinSm}</span></div>
+    <div class="pp-sec">Recent</div>
+    <div class="drop">${crow(I.text, "git push origin main", "Terminal · now", "⌘1")}</div>
+    ${crow(I.text, "ZoneManager.swift:430", "Xcode · 2 min", "⌘2")}
+    ${crow(I.link, "developer.apple.com/design", "Safari · 8 min", "⌘3")}
+    ${crow(I.image, "Screenshot 1280×800", "Shelf · 12 min", "⌘4")}` },
+  { sub: "matchcut · 64 items", body: `<div class="pp-sec">Pinned</div>
+    <div class="row"><span class="swatch" style="background:#c98f5a"></span><div class="tx"><div class="t mono" style="font-size:12px">#C98F5A</div><div class="s">Color · accent</div></div><span class="kb">${I.pinSm}</span></div>
+    <div class="pp-sec">Recent</div>
+    ${crow(I.text, "ffmpeg -ss 00:01:12 -i in.mov", "Terminal · 1 min", "⌘1")}
+    ${crow(I.text, "useTimelineZoom()", "Cursor · 5 min", "⌘2")}
+    ${crow(I.link, "ffmpeg.org/ffmpeg-filters", "Safari · 20 min", "⌘3")}` },
+  { sub: "dmv-practice-test · 41 items", body: `<div class="pp-sec">Recent</div>
+    ${crow(I.text, "npm run test -- --watch", "Terminal · 3 min", "⌘1")}
+    ${crow(I.text, "Which sign means yield?", "Xcode · 9 min", "⌘2")}
+    ${crow(I.image, "Simulator · iPhone 17 Pro", "Shelf · 15 min", "⌘3")}
+    ${crow(I.link, "dmv.ca.gov/handbook", "Safari · 1 h", "⌘4")}` }
 ];
 
 /* ---------- Paneller ---------- */
 const P = {
   agents: () => `
-    <div class="pp-head">${I.agents}<div><div class="pp-title">Agent'lar</div><div class="pp-sub">perch</div></div>${I.pin}</div>
-    <div class="pp-sec">Yanıt bekliyor <span class="badge or">2</span></div>
-    <div class="row"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">Perch tasarım geçişi</div><div class="s">perch · 4 dk bekliyor</div></div><span class="r">Claude Code</span></div>
-    <div class="row"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">dmv</div><div class="s">37 dk bekliyor</div></div><span class="r">Codex</span></div>
-    <div class="prov">${ring(.58, .56)}<div class="tx"><div class="t">Claude Code</div><div class="s">oturum limiti</div></div><div class="num2"><b>%58</b><span class="mono" data-down="7979">2:12:59</span></div></div>
-    <div class="row wait"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">perch</div></div><span class="r mono">48 dk</span></div>
-    <div class="row" style="padding-left:26px"><span class="ic">${spinner}</span><div class="tx"><div class="t">matchcut</div></div><span class="r mono">25 dk</span></div>
-    <div class="prov">${ring(.22, .2)}<div class="tx"><div class="t">Codex</div><div class="s">haftalık limit</div></div><div class="num2"><b>%22</b><span class="mono" data-down="259199" data-days>2 g 23:59:59</span></div></div>
-    <div class="pp-foot"><span class="act">${I.plus}</span><span style="margin-left:auto">az önce</span><span class="act">${I.refresh} Tümünü yenile</span></div>`,
+    <div class="pp-head">${I.agents}<div><div class="pp-title">Agents</div><div class="pp-sub">edgelark</div></div>${I.pin}</div>
+    <div class="pp-sec">Waiting for you <span class="badge or">2</span></div>
+    <div class="row"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">Edgelark design pass</div><div class="s">edgelark · waiting 4 min</div></div><span class="r">Claude Code</span></div>
+    <div class="row"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">dmv</div><div class="s">waiting 37 min</div></div><span class="r">Codex</span></div>
+    <div class="prov">${ring(.58, .56)}<div class="tx"><div class="t">Claude Code</div><div class="s">session limit</div></div><div class="num2"><b>58%</b><span class="mono" data-down="7979">2:12:59</span></div></div>
+    <div class="row wait"><span class="ic or-c">${I.hand}</span><div class="tx"><div class="t">edgelark</div></div><span class="r mono">48 min</span></div>
+    <div class="row" style="padding-left:26px"><span class="ic">${spinner}</span><div class="tx"><div class="t">matchcut</div></div><span class="r mono">25 min</span></div>
+    <div class="prov">${ring(.22, .2)}<div class="tx"><div class="t">Codex</div><div class="s">weekly limit</div></div><div class="num2"><b>22%</b><span class="mono" data-down="259199" data-days>2 d 23:59:59</span></div></div>
+    <div class="pp-foot"><span class="act">${I.plus}</span><span style="margin-left:auto">just now</span><span class="act">${I.refresh} Refresh all</span></div>`,
   calendar: () => `
-    <div class="pp-head">${I.cal}<div><div class="pp-title">Takvim</div><div class="pp-sub">Bugün · 4 etkinlik</div></div>${I.pin}</div>
-    <div class="cal-next"><span class="vbar"></span><div class="tx" style="flex:1;min-width:0"><div class="when"><span class="mono" data-cal="899">14:59</span> sonra</div><div class="t">Standup</div><div class="s" style="font-size:11px;color:var(--p-muted)">10:00 – 10:15 · Zoom</div></div><span class="pbtn">Katıl</span></div>
-    <div class="pp-sec">Bugün</div>
-    <div class="ev"><span class="tm mono">11:30</span><span class="vb" style="background:#af52de"></span>Tasarım incelemesi</div>
-    <div class="ev"><span class="tm mono">14:00</span><span class="vb" style="background:#34c759"></span>Haftalık planlama</div>
-    <div class="ev"><span class="tm mono">16:30</span><span class="vb" style="background:#0a84ff"></span>Kod incelemesi · Meet</div>
-    <div class="pp-sec">Yarın</div>
+    <div class="pp-head">${I.cal}<div><div class="pp-title">Calendar</div><div class="pp-sub">Today · 4 events</div></div>${I.pin}</div>
+    <div class="cal-next"><span class="vbar"></span><div class="tx" style="flex:1;min-width:0"><div class="when">in <span class="mono" data-cal="899">14:59</span></div><div class="t">Standup</div><div class="s" style="font-size:11px;color:var(--p-muted)">10:00 – 10:15 · Zoom</div></div><span class="pbtn">Join</span></div>
+    <div class="pp-sec">Today</div>
+    <div class="ev"><span class="tm mono">11:30</span><span class="vb" style="background:#af52de"></span>Design review</div>
+    <div class="ev"><span class="tm mono">14:00</span><span class="vb" style="background:#34c759"></span>Weekly planning</div>
+    <div class="ev"><span class="tm mono">16:30</span><span class="vb" style="background:#0a84ff"></span>Code review · Meet</div>
+    <div class="pp-sec">Tomorrow</div>
     <div class="ev" style="padding-bottom:14px"><span class="tm mono">09:30</span><span class="vb" style="background:#ff9f0a"></span>Sprint demo</div>`,
   session: () => `
-    <div class="pp-head">${I.timer}<div><div class="pp-title">Oturum</div><div class="pp-sub">perch · derin çalışma</div></div>${I.pin}</div>
-    <div class="sess-timer"><div class="mono" data-up="5047">1:24:07</div><div class="s">planlanan 2 sa</div></div>
+    <div class="pp-head">${I.timer}<div><div class="pp-title">Session</div><div class="pp-sub">edgelark · deep work</div></div>${I.pin}</div>
+    <div class="sess-timer"><div class="mono" data-up="5047">1:24:07</div><div class="s">planned 2 h</div></div>
     <div class="sess-bar"><div class="bar"><i data-plan="7200" style="width:70%"></i></div></div>
-    <div class="row" style="margin-top:6px"><span class="ic">${I.git}</span><div class="tx"><div class="t">3 commit</div><div class="s">son: Kenarlar hep açılsın</div></div></div>
-    <div class="row"><span class="ic" style="color:#5e5ce6">${I.moon}</span><div class="tx"><div class="t">Rahatsız Etme açık</div><div class="s">oturum bitince kapanır</div></div></div>
-    <div class="pp-foot"><span>Bugün toplam 3 sa 12 dk</span><span class="pbtn gray">Bitir</span></div>`,
+    <div class="row" style="margin-top:6px"><span class="ic">${I.git}</span><div class="tx"><div class="t">3 commits</div><div class="s">last: Edges always open</div></div></div>
+    <div class="row"><span class="ic" style="color:#5e5ce6">${I.moon}</span><div class="tx"><div class="t">Do Not Disturb on</div><div class="s">turns off when the session ends</div></div></div>
+    <div class="pp-foot"><span>3 h 12 min today</span><span class="pbtn gray">End</span></div>`,
   notes: () => `
-    <div class="pp-head">${I.note}<div><div class="pp-title">Notlar</div><div class="pp-sub swap" data-k="nsub">${NOTES[0].sub}</div></div>${I.pin}</div>
+    <div class="pp-head">${I.note}<div><div class="pp-title">Notes</div><div class="pp-sub swap" data-k="nsub">${NOTES[0].sub}</div></div>${I.pin}</div>
     <div class="md swap" data-k="nbody">${NOTES[0].body}</div>
-    <div class="pp-foot"><span>Kaydedildi · az önce</span><span class="kb">⌃⌥N</span></div>`,
+    <div class="pp-foot"><span>Saved · just now</span><span class="kb">⌃⌥N</span></div>`,
   shelf: () => `
-    <div class="pp-head">${I.tray}<div><div class="pp-title">Raf</div><div class="pp-sub swap" data-k="ssub">${SHELF[0].sub}</div></div>${I.pin}</div>
+    <div class="pp-head">${I.tray}<div><div class="pp-title">Shelf</div><div class="pp-sub swap" data-k="ssub">${SHELF[0].sub}</div></div>${I.pin}</div>
     <div class="swap" data-k="sbody">${SHELF[0].body}</div>
-    <div class="pp-foot"><span class="swap" data-k="sfoot">${SHELF[0].foot}</span><span class="act">Hepsini sürükle</span></div>`,
+    <div class="pp-foot"><span class="swap" data-k="sfoot">${SHELF[0].foot}</span><span class="act">Drag all</span></div>`,
   clipboard: () => `
-    <div class="pp-head">${I.clip}<div><div class="pp-title">Pano</div><div class="pp-sub swap" data-k="csub">${CLIP[0].sub}</div></div>${I.pin}</div>
-    <div class="search">${I.search}Ara</div>
+    <div class="pp-head">${I.clip}<div><div class="pp-title">Clipboard</div><div class="pp-sub swap" data-k="csub">${CLIP[0].sub}</div></div>${I.pin}</div>
+    <div class="search">${I.search}Search</div>
     <div class="swap" data-k="cbody">${CLIP[0].body}</div>
-    <div class="pp-foot"><span class="act" style="color:var(--p-muted)">${I.lock} Parola yöneticileri kaydedilmez</span></div>`,
+    <div class="pp-foot"><span class="act" style="color:var(--p-muted)">${I.lock} Password managers aren't recorded</span></div>`,
   music: () => `
     <div class="np-vol">${I.vol}<div class="slider"><i style="width:44%"></i><b style="left:44%"></b></div></div>
     <div class="np-main"><div class="art"></div><div class="tx" style="min-width:0"><div class="t" style="font-size:15px;font-weight:650">Gymnopédie No. 1</div><div class="s" style="font-size:12.5px;color:var(--p-muted)">Erik Satie</div></div><span class="eq" style="margin-left:auto;color:var(--p-blue)"><i></i><i></i><i></i></span></div>
     <div class="np-time"><span class="mono" data-music-el>0:45</span><div class="slider" style="height:4px"><i data-music-bar style="width:22%"></i></div><span class="mono">3:20</span></div>
     <div class="np-ctrl">${I.prev}${I.pause}${I.next}</div>
-    <div class="pp-foot" style="justify-content:flex-start;gap:12px"><span class="appicon">${I.music}</span><div><div style="color:var(--p-fg);font-weight:600;font-size:13px">Çalan</div><div>Müzik · bu projede çalıyordu</div></div></div>`
+    <div class="pp-foot" style="justify-content:flex-start;gap:12px"><span class="appicon">${I.music}</span><div><div style="color:var(--p-fg);font-weight:600;font-size:13px">Now Playing</div><div>Music · was playing in this project</div></div></div>`
 };
 
 /* ---------- Kahraman: etkileşimli masaüstü ---------- */
@@ -852,8 +853,8 @@ fit(); addEventListener("resize", fit);
 const T = { peek: 120, expand: 250, grace: 400 }; // ZoneHoverTuning ile aynı
 const thick = coarse ? 70 : 26;
 const ZONES = {
-  tc: { edge: "top", panel: "agents", w: 350, rect: [430, 0, 420, 34], pos: { left: 465, top: 34 }, peek: { left: 566, top: 38 }, peekHTML: `<span class="odot"></span><span class="o">2 yanıt bekliyor</span>`, cur: [640, 12] },
-  tr: { edge: "top", panel: "calendar", w: 310, rect: [1060, 0, 220, 34], pos: { right: 16, top: 40 }, peek: { right: 18, top: 40 }, peekHTML: `${I.cal}<span class="mono">15 dk</span> · Standup`, cur: [1170, 6] },
+  tc: { edge: "top", panel: "agents", w: 350, rect: [430, 0, 420, 34], pos: { left: 465, top: 34 }, peek: { left: 566, top: 38 }, peekHTML: `<span class="odot"></span><span class="o">2 waiting for you</span>`, cur: [640, 12] },
+  tr: { edge: "top", panel: "calendar", w: 310, rect: [1060, 0, 220, 34], pos: { right: 16, top: 40 }, peek: { right: 18, top: 40 }, peekHTML: `${I.cal}<span class="mono">15 min</span> · Standup`, cur: [1170, 6] },
   tl: { edge: "top", panel: "session", w: 290, rect: [0, 0, 220, 34], pos: { left: 16, top: 40 }, peek: { left: 18, top: 40 }, peekHTML: `${I.timer}<span class="mono" data-up="5047">1:24:07</span>`, cur: [110, 6] },
   l: { edge: "left", panel: "notes", w: 320, rect: [0, 230, thick, 340], pos: { left: 10, top: 196 }, peek: { left: 4, top: 360 }, vert: true, peekHTML: `${I.note}`, cur: [4, 400] },
   r: { edge: "right", panel: "shelf", w: 330, rect: [1280 - thick, 230, thick, 340], pos: { right: 10, top: 190 }, peek: { right: 4, top: 360 }, vert: true, peekHTML: `${I.tray}<span>3</span>`, cur: [1274, 400] },
@@ -972,7 +973,7 @@ async function tour() {
   }
 }
 if (coarse) {
-  $("#hintText").textContent = "Dene: ekranın bir kenarına dokun, panel oradan açılır. Mac'te imleci kenara götürmen yeter.";
+  $("#hintText").textContent = "Try it: tap an edge of the screen and the panel opens from there. On a Mac, just push the pointer to the edge.";
   for (const [id, z] of Object.entries(ZONES)) z.strip.addEventListener("touchend", e => { e.preventDefault(); togglePin(id); });
 }
 
@@ -980,19 +981,19 @@ if (coarse) {
 const GLYPH = { tc: "M11 1.2h8", tl: "M3.5 1.2h6", tr: "M20.5 1.2h6", l: "M1.2 7v6", r: "M28.8 7v6", bl: "M3.5 18.8h6", br: "M20.5 18.8h6" };
 const glyph = z => `<svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1.2" y="1.2" width="27.6" height="17.6" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path class="hit" d="${GLYPH[z]}" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>`;
 const MODS = [
-  { k: "agents", z: "tc", w3: true, where: "Üst · çentik", title: "Agent'lar", desc: "Koşan Claude Code ve Codex oturumları, yanıt bekleyenler ve gerçek zamanlı kota. Bekleyen bir oturuma tıklarsan uygulaması öne gelir." },
-  { k: "notes", z: "l", w3: true, where: "Sol kenar", title: "Notlar", desc: "Açık projenin Markdown notları. Başka bir repoya geçince notlar da değişir; görev kutuları ve tek tuşla ekleme." },
-  { k: "calendar", z: "tr", where: "Üst · sağ köşe", title: "Takvim", desc: "Sıradaki toplantı ve geri sayım. Zoom, Meet, Teams, Webex ve FaceTime bağlantısına tek tıkla katıl." },
-  { k: "session", z: "tl", pro: true, where: "Üst · sol köşe", title: "Oturum", desc: "Derin çalışma zamanlayıcısı. Commit'lerini sayar, Rahatsız Etme'yi açar, gün sonunda özet çıkarır." },
-  { k: "music", z: "bl", pro: true, where: "Alt · sol köşe", title: "Çalan", desc: "Spotify ve Müzik, pencere açmadan. Hangi projede ne dinlediğini hatırlar." },
-  { k: "shelf", z: "r", pro: true, w3: true, where: "Sağ kenar", title: "Raf", desc: "Dosyayı, linki ya da metni kenara bırak. ⌘⇧4 ile aldığın ekran görüntüsü buraya iner ve metni OCR ile okunmuş olur." },
-  { k: "clipboard", z: "br", w3: true, where: "Alt · sağ köşe", title: "Pano", desc: "Projeye göre ayrılmış kopyalama geçmişi. Ara, ⌘1–9 ile yapıştır, sabitle ya da rafa gönder." }
+  { k: "agents", z: "tc", w3: true, where: "Top · notch", title: "Agents", desc: "Running Claude Code and Codex sessions, the ones waiting for you, and live quota. Click a waiting session to bring its app forward." },
+  { k: "notes", z: "l", w3: true, where: "Left edge", title: "Notes", desc: "Markdown notes for the open project. Switch repos and the notes switch too, with checkboxes and one-key capture." },
+  { k: "calendar", z: "tr", where: "Top · right corner", title: "Calendar", desc: "Your next meeting and a countdown. Join Zoom, Meet, Teams, Webex and FaceTime links in one click." },
+  { k: "session", z: "tl", where: "Top · left corner", title: "Session", desc: "A deep work timer. It counts your commits, turns on Do Not Disturb and sums up the day." },
+  { k: "music", z: "bl", where: "Bottom · left corner", title: "Now Playing", desc: "Spotify and Music without opening a window. It remembers what you played in which project." },
+  { k: "shelf", z: "r", w3: true, where: "Right edge", title: "Shelf", desc: "Drop a file, link or text on the edge. Screenshots you take with ⌘⇧4 land here with their text already read by OCR." },
+  { k: "clipboard", z: "br", w3: true, where: "Bottom · right corner", title: "Clipboard", desc: "Copy history split by project. Search it, reuse with ⌘1–9, pin it or send it to the Shelf." }
 ];
 const modsEl = $("#mods");
 for (const m of MODS) {
   const card = document.createElement("article");
   card.className = "mod" + (m.w3 ? " w3" : "");
-  card.innerHTML = `<div class="info"><span class="where">${glyph(m.z)}${m.where}</span><h3>${m.title}${m.pro ? "<small>Pro</small>" : ""}</h3><p>${m.desc}</p></div><div class="view"><div class="pp" style="--w:${m.k === "agents" ? 340 : 310}px">${P[m.k]()}</div></div>`;
+  card.innerHTML = `<div class="info"><span class="where">${glyph(m.z)}${m.where}</span><h3>${m.title}</h3><p>${m.desc}</p></div><div class="view"><div class="pp" style="--w:${m.k === "agents" ? 340 : 310}px">${P[m.k]()}</div></div>`;
   modsEl.append(card);
   if (!coarse) {
     card.addEventListener("pointerenter", () => card.classList.add("live"));
@@ -1002,7 +1003,7 @@ for (const m of MODS) {
 
 /* ---------- Bağlam ---------- */
 const PROJ = [
-  { title: "perch — ZoneManager.swift", branch: "main" },
+  { title: "edgelark — ZoneManager.swift", branch: "main" },
   { title: "matchcut — Timeline.tsx", branch: "feat/waveform" },
   { title: "dmv-practice-test — QuizView.swift", branch: "release/1.4" }
 ];
@@ -1037,19 +1038,19 @@ restartCtx();
 
 /* ---------- Komut paleti ---------- */
 const CMDS = [
-  { t: "Agent'lar", s: "üst · orta", k: "⌃⌥A", i: I.agents },
-  { t: "Notlar", s: "sol · orta", k: "⌃⌥N", i: I.note },
-  { t: "Takvim", s: "üst · son", k: "⌃⌥C", i: I.cal },
-  { t: "Çalan", s: "alt · baş", k: "⌃⌥M", i: I.music },
-  { t: "Oturum", s: "üst · baş", k: "⌃⌥O", i: I.timer },
-  { t: "Raf", s: "sağ · orta", k: "⌃⌥S", i: I.tray },
-  { t: "Pano", s: "alt · son", k: "⌃⌥V", i: I.clip },
-  { t: "Ayarlar", s: "", k: "⌘,", i: I.gear },
-  { t: "Kenar Panellerini Yenile", s: "", k: "", i: I.refresh },
-  { t: "Kısayolları Düzenle", s: "", k: "", i: I.keyboard },
-  { t: "Perch'ten Çık", s: "", k: "", i: I.power }
+  { t: "Agents", s: "top · center", k: "⌃⌥A", i: I.agents },
+  { t: "Notes", s: "left · center", k: "⌃⌥N", i: I.note },
+  { t: "Calendar", s: "top · end", k: "⌃⌥C", i: I.cal },
+  { t: "Now Playing", s: "bottom · start", k: "⌃⌥M", i: I.music },
+  { t: "Session", s: "top · start", k: "⌃⌥O", i: I.timer },
+  { t: "Shelf", s: "right · center", k: "⌃⌥S", i: I.tray },
+  { t: "Clipboard", s: "bottom · end", k: "⌃⌥V", i: I.clip },
+  { t: "Settings", s: "", k: "⌘,", i: I.gear },
+  { t: "Refresh Edge Panels", s: "", k: "", i: I.refresh },
+  { t: "Edit Shortcuts", s: "", k: "", i: I.keyboard },
+  { t: "Quit Edgelark", s: "", k: "", i: I.power }
 ];
-const fold = s => s.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "");
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 function renderPalette(q) {
   const f = fold(q);
   const list = (f ? CMDS.filter(c => fold(c.t).includes(f)) : CMDS).slice(0, 5);
@@ -1064,7 +1065,7 @@ function renderPalette(q) {
 renderPalette("");
 let palVisible = false;
 async function paletteLoop() {
-  const queries = ["not", "raf", "çalan", "yenile", "pano"];
+  const queries = ["not", "shelf", "play", "refresh", "clip"];
   for (let n = 0; ; n++) {
     if (!palVisible || document.hidden || reduced) { await sleep(500); n--; continue; }
     const q = queries[n % queries.length];
@@ -1083,7 +1084,7 @@ setInterval(() => {
   if (document.hidden) return;
   for (const el of $$("[data-down]")) {
     const v = Math.max(0, +el.dataset.down - 1); el.dataset.down = v;
-    el.textContent = el.hasAttribute("data-days") ? `${Math.floor(v / 86400)} g ${hms(v % 86400)}` : hms(v);
+    el.textContent = el.hasAttribute("data-days") ? `${Math.floor(v / 86400)} d ${hms(v % 86400)}` : hms(v);
   }
   for (const el of $$("[data-up]")) { const v = +el.dataset.up + 1; el.dataset.up = v; el.textContent = hms(v); }
   for (const el of $$("[data-plan]")) { const up = +($("[data-up]", el.closest(".pp"))?.dataset.up || 0); el.style.width = Math.min(100, up / +el.dataset.plan * 100) + "%"; }
@@ -1092,8 +1093,8 @@ setInterval(() => {
   for (const el of $$("[data-music-el]")) el.textContent = `${Math.floor(musicT / 60)}:${pad(musicT % 60)}`;
   for (const el of $$("[data-music-bar]")) el.style.width = (musicT / 200 * 100) + "%";
 }, 1000);
-const DAYS = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"], MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-const clock = () => { const d = new Date(); $("#clock").textContent = `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const clock = () => { const d = new Date(); $("#clock").textContent = `${DAYS[d.getDay()]} ${MONTHS[d.getMonth()]} ${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 clock(); setInterval(clock, 15000);
 
 /* ---------- Görünürlük: ekran dışındaki animasyon durur ---------- */
